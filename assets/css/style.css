@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+/* Add pattern to body using multiple backgrounds instead */
+body {
+    background-color: #015645;
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Center content vertically */
+    position: relative;
+    overflow: hidden;
+    /* Prevent scroll */
+}
+
+/* Background Patterns */
+.bg-pattern {
+    position: fixed;
+    width: 320px;
+    height: 420px;
+    opacity: 0.35;
+    z-index: 1;
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.pattern-top-left {
+    top: 0;
+    left: 0;
+    background-image: url('/mental-health-survey/assets/images/pattern1.png');
+    background-position: top left;
+}
+
+.pattern-top-right {
+    top: 0;
+    right: 0;
+    background-image: url('/mental-health-survey/assets/images/pattern1.png');
+    background-position: top right;
+    transform: scaleX(-1);
+}
+
+.pattern-bottom-left {
+    bottom: 0;
+    left: 0;
+    background-image: url('/mental-health-survey/assets/images/pattern2.png');
+    background-position: bottom left;
+    transform: scaleY(-1);
+}
+
+.pattern-bottom-right {
+    bottom: 0;
+    right: 0;
+    background-image: url('../images/pattern2.png');
+    background-position: bottom right;
+    transform: scale(-1, -1);
+}
+
+/* Top Header text */
+.header-title {
+    color: #ffffff;
+    font-size: 28px;
+    /* Slightly smaller */
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+/* Main Inner Card */
+.survey-card {
+    background-color: #efe5dd;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px;
+    padding: 30px 40px;
+    /* Reduced padding */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 5;
+    margin-bottom: 20px;
+    /* Reduced margin */
+}
+
+/* Logo & Question Header */
+.card-header-custom {
+    margin-bottom: 30px;
+    /* Greatly reduced from 60px */
+}
+
+.logo {
+    width: 90px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.question-text {
+    color: #015645;
+    font-size: 24px;
+    /* Slightly smaller */
+    font-weight: 700;
+}
+
+/* Emojis */
+.emojis-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    /* Greatly reduced from 60px */
+}
+
+.emoji-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.emoji-btn:hover {
+    transform: scale(1.1);
+}
+
+.emoji-img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.emoji-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 140px;
+}
+
+.emoji-label {
+    color: #c09068;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    min-height: 20px;
+}
+
+/* Pagination / Progress indicators */
+.progress-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    /* Reduced from 50px */
+}
+
+.progress-line {
+    width: 50px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: #d7c9bb;
+    /* Base light brown */
+}
+
+.progress-line.active {
+    background-color: #c09068;
+    /* Active Highlight brown */
+}
+
+/* Back / Next Buttons */
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-custom {
+    padding: 10px 40px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Left button / Next */
+.btn-next {
+    background-color: #015645;
+    color: #ffffff;
+    border: 2px solid #015645;
+}
+
+.btn-next:hover {
+    background-color: #014336;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(1, 86, 69, 0.3);
+}
+
+/* Right button / Back */
+.btn-back {
+    background-color: transparent;
+    color: #015645;
+    border: 1px solid #015645;
+}
+
+.btn-back:hover {
+    background-color: rgba(1, 86, 69, 0.05);
+}
+
+/* Media Query For Tablets and Mobile */
+@media (max-width: 768px) {
+    .card-header-custom {
+        flex-direction: column-reverse;
+        /* Put logo above text on phone if needed */
+        text-align: center;
+        gap: 20px;
+    }
+
+    .logo {
+        width: 120px;
+        height: 80px;
+    }
+
+    .question-text {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .bg-pattern {
+        opacity: 0.08;
+        width: 200px;
+        height: 280px;
+    }
+}
+
+/* Global/New Styles (Outside Media Query) */
+.emoji-btn.selected {
+    background-color: rgba(1, 86, 69, 0.1);
+    transform: scale(1.1);
+    border: 2px solid #015645;
+}
+
+textarea.form-control,
+input.form-control {
+    background-color: #f8f1eb;
+    border: 1px solid #d7c9bb;
+    border-radius: 10px;
+    padding: 15px;
+    font-family: 'Tajawal', sans-serif;
+}
+
+textarea.form-control:focus,
+input.form-control:focus {
+    background-color: #ffffff;
+    border-color: #015645;
+    box-shadow: 0 0 0 0.25rem rgba(1, 86, 69, 0.1);
+}
+
+.color-primary {
+    color: #015645;
+}
+
+/* Comments Step Specifics */
+.logo-vertical {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+}
+
+.form-label-custom {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+    text-align: right;
+}
+
+#comments-view {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: right;
+}
+
+.comments-header {
+    margin-bottom: 20px;
+}
+
+.survey-card.comments-step-active {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 0;
+    /* Perfect centering */
+}
+
+/* Hide header title and progress dots on comments page */
+body.comments-step-active .header-title,
+.comments-step-active .progress-container {
+    display: none;
+}
+
+.comments-step-active .btn-next {
+    background-color: #c09068;
+    border-color: #c09068;
+    color: #ffffff;
+    width: 250px;
+    padding: 10px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 24px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.comments-step-active .btn-back {
+    display: none;
+}
+
+.comments-step-active textarea.form-control,
+.comments-step-active input.form-control {
+    background-color: #efe5dd;
+    /* Exactly match card beige color if that's what's in screenshot */
+    border: none;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 20px;
+    text-align: right;
+    width: 100%;
+}
+
+.comments-step-active .buttons-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}

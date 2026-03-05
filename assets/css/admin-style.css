@@ -1,0 +1,764 @@
+/* ========================================
+   Admin Panel - Haya Pharmacy Design
+   Fully Responsive - All Devices
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+
+:root {
+    --green-dark: #015645;
+    --green-mid: #0a7c63;
+    --beige-bg: #f5f0ea;
+    --beige-card: #faf7f3;
+    --gold: #c09068;
+    --gold-light: #d4a97c;
+    --text-dark: #2d2d2d;
+    --text-muted: #888;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--beige-bg);
+    color: var(--text-dark);
+    direction: rtl;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* =============================================
+   TOP BAR
+   ============================================= */
+.admin-topbar {
+    background-color: var(--beige-bg);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.admin-topbar .topbar-title {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.admin-topbar .topbar-logo {
+    height: 65px;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* =============================================
+   NAVIGATION BAR
+   ============================================= */
+.admin-nav {
+    background-color: var(--green-dark);
+    padding: 0 24px;
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    position: relative;
+}
+
+/* Nav items container – collapsible on mobile */
+.admin-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    flex-wrap: nowrap;
+}
+
+.admin-nav a.nav-link {
+    display: inline-block;
+    padding: 10px 20px;
+    color: rgba(255, 255, 255, 0.76);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px 4px 0 0;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.admin-nav a.nav-link:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin-nav a.nav-link.active {
+    background-color: var(--beige-bg);
+    color: var(--green-dark);
+    font-weight: 700;
+}
+
+/* Logout button in nav */
+.admin-nav .nav-logout {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    padding: 6px 0 6px 0;
+}
+
+/* Hamburger button (mobile only) */
+.nav-hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px 0;
+    color: white;
+    font-size: 22px;
+    margin-right: auto;
+    align-items: center;
+}
+
+/* Logout styled button */
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.btn-logout:hover {
+    background-color: rgba(220, 53, 69, 0.85);
+    border-color: transparent;
+    color: white;
+}
+
+/* =============================================
+   PAGE CONTENT
+   ============================================= */
+.admin-content {
+    padding: 24px 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* =============================================
+   SECTION TITLE
+   ============================================= */
+.section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    text-align: right;
+}
+
+/* =============================================
+   FILTER CARD
+   ============================================= */
+.filter-card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.filter-form {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filter-group label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.filter-card input[type="date"],
+.filter-card select {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+    background: white;
+    color: var(--text-dark);
+    outline: none;
+    min-width: 140px;
+}
+
+.filter-card input[type="date"]:focus,
+.filter-card select:focus {
+    border-color: var(--green-dark);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    padding-bottom: 1px;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn-reset {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-reset:hover {
+    background: #f5f5f5;
+    color: var(--text-dark);
+}
+
+.btn-apply {
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-apply:hover {
+    background: var(--green-mid);
+    color: white;
+}
+
+.btn-export {
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-export:hover {
+    background: var(--green-mid);
+    color: white;
+}
+
+.btn-add {
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 20px;
+    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-add:hover {
+    background: var(--green-mid);
+    color: white;
+}
+
+/* =============================================
+   SUMMARY CARDS
+   ============================================= */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    min-width: 0;
+}
+
+.summary-card .card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.summary-card .card-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.summary-card .card-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+}
+
+.summary-card .card-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-right: 12px;
+}
+
+/* =============================================
+   CHARTS GRID
+   ============================================= */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.chart-card {
+    background: white;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.chart-card h6 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    text-align: right;
+}
+
+/* =============================================
+   TABLE HEADER / SECTION
+   ============================================= */
+.table-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =============================================
+   RESPONSES / BRANCH TABLES
+   ============================================= */
+.table-card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.responses-table,
+.branch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 650px;
+}
+
+.responses-table th,
+.branch-table th {
+    background-color: var(--beige-bg);
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.branch-table th {
+    text-align: right;
+}
+
+.responses-table td {
+    padding: 10px 12px;
+    text-align: center;
+    border-bottom: 1px solid #f0ece6;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+.branch-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #f0ece6;
+    text-align: right;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+.responses-table td.comment-cell {
+    text-align: right;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.responses-table tr:last-child td,
+.branch-table tr:last-child td {
+    border-bottom: none;
+}
+
+.responses-table tr:hover td,
+.branch-table tr:hover td {
+    background: #fffdf9;
+}
+
+/* =============================================
+   SENTIMENT / EMOJI
+   ============================================= */
+.sentiment-emoji {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.sentiment-happy {
+    background: #d4edda;
+}
+
+.sentiment-neutral {
+    background: #fff3cd;
+}
+
+.sentiment-bad {
+    background: #f8d7da;
+}
+
+/* =============================================
+   MODALS
+   ============================================= */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+}
+
+.modal-header {
+    background-color: var(--green-dark);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+/* =============================================
+   LOGIN PAGE
+   ============================================= */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--beige-bg);
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-card .login-logo {
+    height: 100px;
+    margin-bottom: 20px;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.login-card h4 {
+    color: var(--green-dark);
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.login-card .form-control {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-family: 'Tajawal', sans-serif;
+    padding: 10px 14px;
+}
+
+.login-card .form-control:focus {
+    border-color: var(--green-dark);
+    box-shadow: 0 0 0 2px rgba(1, 86, 69, 0.15);
+}
+
+.btn-login {
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    width: 100%;
+    font-size: 15px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-login:hover {
+    background: var(--green-mid);
+}
+
+/* =============================================
+   UTILITY
+   ============================================= */
+.text-green {
+    color: var(--green-dark);
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+/* =============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================= */
+
+/* --- Tablet: 992px --- */
+@media (max-width: 992px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- Tablet: 768px --- */
+@media (max-width: 768px) {
+    .admin-content {
+        padding: 16px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .filter-card input[type="date"],
+    .filter-card select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filter-actions {
+        width: 100%;
+    }
+
+    .btn-apply,
+    .btn-reset {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .section-title {
+        font-size: 17px;
+    }
+
+    .table-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    /* Hamburger menu active */
+    .nav-hamburger {
+        display: flex;
+    }
+
+    .admin-nav {
+        flex-wrap: wrap;
+        padding: 0 12px;
+    }
+
+    .admin-nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        padding: 8px 0 12px 0;
+        gap: 2px;
+    }
+
+    .admin-nav-links.open {
+        display: flex;
+    }
+
+    .admin-nav a.nav-link {
+        width: 100%;
+        border-radius: 6px;
+        padding: 10px 14px;
+    }
+
+    .admin-nav a.nav-link.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    .nav-logout {
+        width: 100%;
+        padding: 0 0 10px 0;
+        margin-right: 0;
+    }
+
+    .btn-logout {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Top bar: show logo only on mobile */
+    .admin-topbar .topbar-title {
+        font-size: 12px;
+    }
+
+    .admin-topbar .topbar-logo {
+        height: 36px;
+    }
+}
+
+/* --- Mobile: 576px --- */
+@media (max-width: 576px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 12px 14px;
+    }
+
+    .summary-card .card-value {
+        font-size: 22px;
+    }
+
+    .summary-card .card-icon img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .chart-card {
+        padding: 14px;
+    }
+
+    .table-card {
+        padding: 10px;
+    }
+
+    .responses-table,
+    .branch-table {
+        font-size: 12px;
+    }
+
+    .responses-table th,
+    .branch-table th,
+    .responses-table td,
+    .branch-table td {
+        padding: 8px 8px;
+    }
+
+    .btn-add,
+    .btn-export {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+}
+
+/* --- Small Mobile: 400px --- */
+@media (max-width: 400px) {
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
